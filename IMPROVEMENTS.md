@@ -68,7 +68,7 @@ Where the 24-hour gain comes from (2017 errors, first version to final model):
 - *Easter closing days in 2017.* The file uses Good Friday to the Wednesday after Easter Monday, because UCL was closed on those days in both 2016 and 2018.
 - *Term dates for 2016-17.* The file uses the same week pattern as 2015-16 and 2017-18.
 
-If all inferred dates are removed, the 2017 error stays at 28.1 kWh, so the result does not depend on them. If the model knows only weekends and no UCL dates, the error is 29.7 kWh.
+If all inferred dates are removed, the 2017 error stays at 28.1 kWh, so the result does not depend on them. If the model knows only weekends and no UCL dates, the error is 29.6 kWh.
 
 ## 3. A range for each forecast
 
