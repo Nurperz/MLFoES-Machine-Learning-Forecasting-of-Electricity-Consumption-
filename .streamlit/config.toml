@@ -1,0 +1,9 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+showEmailPrompt = false
+
+[theme]
+base = "light"
+primaryColor = "#0B7A75"

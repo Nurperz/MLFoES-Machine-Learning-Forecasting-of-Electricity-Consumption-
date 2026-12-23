@@ -1,0 +1,22 @@
+{
+  "building":"Robin_education_Leslie",
+  "use":"College Laboratory",
+  "sqm":12977.0,
+  "hours":17544,
+  "missing_hours":0,
+  "flagged_hours":2349,
+  "flagged_hours_2017":483,
+  "events":19,
+  "mean_kWh_clean":891.4,
+  "min":197.0,
+  "max":1544.5,
+  "temperature_correlation":0.405,
+  "weather_missing_pct_airTemperature":0.2,
+  "weather_missing_pct_cloudCoverage":80.8,
+  "weather_missing_pct_dewTemperature":0.2,
+  "weather_missing_pct_precipDepth1HR":100.0,
+  "weather_missing_pct_precipDepth6HR":91.9,
+  "weather_missing_pct_seaLvlPressure":0.5,
+  "weather_missing_pct_windDirection":0.2,
+  "weather_missing_pct_windSpeed":0.2
+}

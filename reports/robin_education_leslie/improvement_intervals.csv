@@ -1,0 +1,9 @@
+horizon_hours,model,reference,improvement_pct,ci95_low,ci95_high
+1,boosting|calendar_weather_lags|raw,last_value,51.28646575115249,46.976784563222424,54.88858329634346
+1,boosting|calendar_weather_lags|screened,last_value,50.61433316827706,45.56699929466699,54.92227531080572
+1,boosting|calendar_weather_lags|screened,boosting|calendar_weather_lags|raw,-1.3797655892547889,-4.06905715330172,1.2378024487420876
+1,boosting|calendar_weather_lags|screened,boosting|calendar_lags|screened,1.519487406736486,0.22589950875279208,2.845862040642889
+24,boosting|calendar_weather_lags|raw,same_hour_yesterday,29.310493948065208,23.12405113207171,34.93577072609727
+24,boosting|calendar_weather_lags|screened,same_hour_yesterday,34.487216184688094,28.06058739278182,39.946068335301334
+24,boosting|calendar_weather_lags|screened,boosting|calendar_weather_lags|raw,7.323183490374941,0.28281318632446484,14.100116287616776
+24,boosting|calendar_weather_lags|screened,boosting|calendar_lags|screened,-0.36009625392285916,-4.2591190526628555,3.271405000102453
