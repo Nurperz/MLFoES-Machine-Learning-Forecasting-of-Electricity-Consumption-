@@ -8,9 +8,11 @@ The case building is `Robin_education_Leslie`, a college laboratory of about 13,
 
 ## Results
 
+These are the results of the first version. An improved version has 14% lower error 24 hours ahead and no gain 1 hour ahead. **[IMPROVEMENTS.md](IMPROVEMENTS.md) explains what changed**, and it includes a stronger simple rule that beats the first version 24 hours ahead.
+
 Average error (MAE) on 8,277 test hours from 2017:
 
-| Forecast | Best simple baseline | Gradient boosting | Error reduction (95% interval) |
+| Forecast | Simple baseline | Gradient boosting | Error reduction (95% interval) |
 |---|---|---|---|
 | 1 hour ahead | 33.3 kWh (last value) | 16.4 kWh | 51% (46 to 55%) |
 | 24 hours ahead | 49.8 kWh (same hour yesterday) | 32.7 kWh | 34% (28 to 40%) |
@@ -19,7 +21,7 @@ Things to know when reading these numbers:
 
 - **Repeated readings.** In 2,349 of 17,544 hours the meter repeats one identical value for at least 6 hours. Many other meters on the same site do this at the same time, so it is probably a logging problem. These hours are left out of the scores above. Scores on all hours are in `experiment_metrics.csv`.
 - **Weather helps very little** once past electricity use is an input.
-- **Other buildings.** The same method was run on one building from each of seven sites. Its average error was lower than the best simple baseline in all seven, but the 24-hour gain for `Peacock_education_Karyn` is too small to be sure of.
+- **Other buildings.** The same method was run on one building from each of seven sites. Its average error was lower than the simple baselines tested then in all seven, but the 24-hour gain for `Peacock_education_Karyn` is too small to be sure of.
 
 ## Run the demo website on Windows
 
@@ -57,6 +59,9 @@ This step needs the dataset, which is not stored here because its main file (abo
        python forecasting_experiments.py
        python explore_data.py
        python campus_experiment.py
+       python improved_model.py
+       python more_buildings.py
+       python improved_figures.py
 
 The scripts overwrite the files in `reports/`.
 
@@ -67,7 +72,11 @@ The scripts overwrite the files in `reports/`.
 | `forecasting_experiments.py` | Main program. Loads the data, builds the inputs, trains the models and compares them with simple baselines |
 | `campus_experiment.py` | Runs the same method on one building from each of seven sites |
 | `explore_data.py` | Draws the figures and checks for repeated readings across the site |
-| `test_no_leakage.py` | Tests that no input uses future values |
+| `improved_model.py` | Tunes the model on 2016, adds the UCL calendar, gives a range for each forecast |
+| `more_buildings.py` | Runs the improved method on 31 buildings from seven sites |
+| `improved_figures.py` | Draws the figures of the improved model |
+| `ucl_calendar.csv` | UCL closing days and term dates, with the source of each |
+| `test_no_leakage.py` | Tests that no input uses future values and that 2017 is not used to choose settings |
 | `streamlit_app.py` | The demo website. It shows the saved results and does not train anything |
 | `reports/` | Saved results and figures |
 | `requirements.txt` | The Python packages the project needs |

@@ -5,11 +5,13 @@ It only reads the saved CSV files in reports/, so it does not need the BDG2 data
 """
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).parent / "reports"
 OUT, CAMPUS = ROOT / "robin_education_leslie", ROOT / "campus" / "campus_results.csv"
+IMPROVED = ROOT / "improved"
 INK, TEAL, GREY, AMBER = "#1F2D3A", "#0B7A75", "#9AA5B1", "#D9822B"
 MODEL = "boosting|calendar_weather_lags|screened"
 LABELS = {"last_value": "Baseline: last value", "same_hour_yesterday": "Baseline: same hour yesterday",
@@ -41,8 +43,8 @@ metrics = read(str(needed[1]))
 events = read(str(needed[2]), ("start", "end"))
 site = read(str(needed[3]), ("timestamp",))
 
-tab_forecast, tab_results, tab_quality, tab_campus = st.tabs(
-    ["Forecast", "Model comparison", "Data quality", "Other universities"])
+tab_forecast, tab_improved, tab_results, tab_quality, tab_campus = st.tabs(
+    ["Forecast", "Improved model", "Model comparison", "Data quality", "Other universities"])
 
 with tab_forecast:
     a, b, c = st.columns(3)
@@ -66,6 +68,43 @@ with tab_forecast:
     if view.flagged.any():
         st.warning(f"{int(view.flagged.sum())} hours in this window are inside a constant run, so the "
                    "\"actual\" values there are probably not real measurements.")
+
+with tab_improved:
+    if (IMPROVED / "predictions_2017.csv").exists():
+        st.write("Settings tuned on 2016, UCL closing days and term dates added, and a 90% range for each forecast: "
+                 "about 9 of 10 real values should fall inside it.")
+        a, b, c = st.columns(3)
+        h2 = a.selectbox("Forecast horizon", [24, 1], key="improved_horizon",
+                         format_func=lambda h: f"{h} hour{'s' if h > 1 else ''} ahead")
+        first = pd.Timestamp(b.date_input("First day", pd.Timestamp("2017-08-24"), key="improved_day",
+                                          min_value=pd.Timestamp("2017-01-01"), max_value=pd.Timestamp("2017-12-31")))
+        n = c.slider("Days shown", 1, 28, 7, key="improved_days")
+        p = read(str(IMPROVED / "predictions_2017.csv"), ("target_time",))
+        p = p[p.horizon_hours.eq(h2) & p.target_time.ge(first) & p.target_time.lt(first + pd.Timedelta(days=n))]
+        good = p[p.real]
+        error = lambda column: "no genuine hours" if good.empty else f"{(good[column] - good.actual_kWh).abs().mean():.1f} kWh"
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Improved model (MAE)", error("tuned_calendar"))
+        m2.metric("First version (MAE)", error("first_version"))
+        m3.metric("Rule: last similar day (MAE)", error("same_hour_same_day_type"))
+        m4.metric("Real values inside the range", "no genuine hours" if good.empty else
+                  f"{100 * good.actual_kWh.between(good.low, good.high).mean():.0f}%")
+        x = alt.X("target_time:T", title="")
+        y_axis = alt.Y("low:Q", title="kWh per hour", scale=alt.Scale(zero=False))
+        lines = p.rename(columns={"actual_kWh": "Actual", "tuned_calendar": "Improved model"}).melt(
+            "target_time", ["Actual", "Improved model"], "Line", "kWh")
+        st.altair_chart(alt.layer(
+            alt.Chart(p).mark_area(color=TEAL, opacity=0.2).encode(x, y_axis, alt.Y2("high:Q")),
+            alt.Chart(lines).mark_line().encode(x, alt.Y("kWh:Q"), alt.Color("Line:N", title=None,
+                scale=alt.Scale(domain=["Actual", "Improved model"], range=[INK, TEAL]), legend=alt.Legend(orient="top")),
+                tooltip=["target_time:T", "Line:N", alt.Tooltip("kWh:Q", format=".0f")])).properties(height=380),
+            width="stretch")
+        st.subheader("What the model relies on")
+        st.image(str(IMPROVED / "fig_importance.png"))
+        st.subheader("Other buildings")
+        st.image(str(IMPROVED / "fig_more_buildings.png"), width=800)
+    else:
+        st.info("Run improved_model.py, more_buildings.py and improved_figures.py to create this page.")
 
 with tab_results:
     genuine = st.toggle("Score only genuine hours (leave out constant runs)", value=True)

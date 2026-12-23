@@ -10,6 +10,9 @@ set "PYTHON=.venv\Scripts\python.exe"
 "%PYTHON%" forecasting_experiments.py --data-dir "%DATA%" || goto failed
 "%PYTHON%" explore_data.py --data-dir "%DATA%" || goto failed
 "%PYTHON%" campus_experiment.py --data-dir "%DATA%" || goto failed
+"%PYTHON%" improved_model.py --data-dir "%DATA%" || goto failed
+"%PYTHON%" more_buildings.py --data-dir "%DATA%" || goto failed
+"%PYTHON%" improved_figures.py || goto failed
 echo All results are updated.
 pause
 exit /b 0
