@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# The dataset is too large for GitHub (see README)
+building-data-genome-project-2/
+
+# Vector copies of the figures, made by explore_data.py
+reports/**/*.pdf
